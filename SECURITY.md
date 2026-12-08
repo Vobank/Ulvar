@@ -21,11 +21,10 @@ turning the agent on.
 
 - The Flask server binds to `127.0.0.1:5099` (loopback only) and is not reachable from other machines
   unless you change the code or forward the port yourself. The app window (pywebview) loads that address.
-- The API has **no authentication and no CSRF/Origin checks**. Any program running on your PC, and
-  potentially any web page open in your browser (a cross-site request to `http://127.0.0.1:5099`, or DNS
-  rebinding), can send requests to it. This includes reading settings (`GET /api/settings` returns the API keys
-  and PIN), reading conversations, changing settings such as `allow_dangerous`, and starting the agent
-  (`POST /api/agent`). Do not browse untrusted sites while the app is running if you have enabled agent mode.
+- The API has **no authentication**: any program running on your PC as you can call it. Web pages cannot:
+  every request must name `127.0.0.1` or `localhost` as its host (this stops DNS rebinding), and a browser request
+  to `/api/` is refused unless it comes from the app's own page (`Origin` / `Sec-Fetch-Site`), so another site
+  cannot read your settings (API keys, PIN), change `allow_dangerous` or start the agent (`tests/test_server_guard.py`).
 - Model traffic: with the local engine, requests go to Ollama on `127.0.0.1:11434`. If you switch the engine
   to "api", your messages are sent to the API base URL you configure (default `https://openrouter.ai/api/v1`)
   with your key. Web search (`web_search*` skills: DuckDuckGo/Wikipedia, or Tavily if you add a key) and several skills
