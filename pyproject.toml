@@ -1,0 +1,7 @@
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# E702: the code base deliberately uses short "a; b" one-liners (141 places); not a bug.
+ignore = ["E702"]

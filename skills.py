@@ -1002,7 +1002,6 @@ def convert_image(path, to_format="png"):
 @skill("Система", "Создать ярлык на рабочем столе")
 def create_shortcut(target, name=None):
     try:
-        import pythoncom
         from win32com.client import Dispatch
         desktop = os.path.join(os.path.expanduser("~"), "Desktop")
         name = name or os.path.splitext(os.path.basename(target))[0]

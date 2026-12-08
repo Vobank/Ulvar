@@ -5,7 +5,6 @@
 Распаковывать архив удобнее 7-Zip (встроенный проводник Windows AES-архивы не открывает).
 """
 import os
-import sys
 
 import pyzipper
 
@@ -29,8 +28,6 @@ UI_ALLOW = {"index.html", "style.css", "app.js", "skills_en.json"}
 
 
 def _downloads():
-    import ctypes.wintypes
-    CSIDL_PERSONAL = 0x0005  # не то; используем профиль
     p = os.path.join(os.path.expanduser("~"), "Downloads")
     return p if os.path.isdir(p) else os.path.expanduser("~")
 

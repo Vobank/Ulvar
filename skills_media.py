@@ -38,7 +38,7 @@ def _out(path, suffix, ext=None):
 @skill("Медиа", "Инфо о медиафайле (длительность, кодеки)")
 def media_info(path):
     out = _run([_probe(), "-hide_banner", path])
-    keep = [l.strip() for l in out.splitlines() if "Duration" in l or "Stream" in l]
+    keep = [ln.strip() for ln in out.splitlines() if "Duration" in ln or "Stream" in ln]
     return "\n".join(keep) or out[-1500:]
 
 

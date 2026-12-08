@@ -8,12 +8,12 @@ import re
 def _parse_outline(outline):
     slides, cur = [], None
     for line in outline.splitlines():
-        l = line.strip()
-        if not l:
+        ln = line.strip()
+        if not ln:
             continue
-        mbul = re.match(r"^[-•–*]\s+(.*)", l)
-        mbold = re.match(r"^\*\*(.+?)\*\*:?\s*$", l)
-        mnum = re.match(r"^(?:\d+[.)]|#+)\s*(.*)", l)
+        mbul = re.match(r"^[-•–*]\s+(.*)", ln)
+        mbold = re.match(r"^\*\*(.+?)\*\*:?\s*$", ln)
+        mnum = re.match(r"^(?:\d+[.)]|#+)\s*(.*)", ln)
         if mbul and cur is not None:
             cur[1].append(mbul.group(1).strip())
         elif mbold:
@@ -22,9 +22,9 @@ def _parse_outline(outline):
             cur = (mnum.group(1).strip().strip("*"), []); slides.append(cur)
         else:
             if cur is None:
-                cur = (l, []); slides.append(cur)
+                cur = (ln, []); slides.append(cur)
             else:
-                cur[1].append(l)
+                cur[1].append(ln)
     return slides
 
 
