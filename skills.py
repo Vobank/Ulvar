@@ -352,13 +352,22 @@ def kill_process(name_or_pid):
 
 @skill("Система", "Запустить программу/приложение по имени")
 def open_app(name):
+    # Без оболочки: раньше при неудаче os.startfile имя уходило в Popen(shell=True), и «open_app»
+    # с текстом вроде «cmd /c ...» выполнял любую команду, хотя run_command закрыт переключателем
+    # allow_dangerous. Теперь — только запуск программы по имени или пути, без аргументов оболочки.
+    name = (name or "").strip().strip('"')
+    if not name:
+        return _err("запуск: пустое имя")
     try:
         os.startfile(name)
         return _ok(f"запущено: {name}")
-    except Exception:
+    except Exception as first:
+        exe = shutil.which(name)
+        if not exe:
+            return _err(f"запуск: {first}")
         try:
-            subprocess.Popen(name, shell=True)
-            return _ok(f"запущено: {name}")
+            subprocess.Popen([exe])
+            return _ok(f"запущено: {exe}")
         except Exception as e:
             return _err(f"запуск: {e}")
 
