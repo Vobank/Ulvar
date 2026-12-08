@@ -22,7 +22,7 @@ _stops = {}  # id диалога -> threading.Event
 # Поэтому: Host должен быть локальным (rebinding приходит с чужим именем), а запросы к /api из браузера —
 # только со своей страницы (Origin / Sec-Fetch-Site). Программы без этих заголовков (curl) пропускаем:
 # локальная программа и так работает с правами пользователя.
-_LOCAL_HOSTS = {"127.0.0.1", "localhost"}
+_LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 
 def _split_host(host):
@@ -33,8 +33,8 @@ def _split_host(host):
         return name, rest.lstrip(":")
     if host.count(":") == 1:
         name, _, port = host.partition(":")
-        return name, port
-    return host, ""
+        return name.rstrip("."), port
+    return host.rstrip("."), ""
 
 
 @app.before_request
@@ -50,7 +50,7 @@ def _only_own_page():
     origin = request.headers.get("Origin")
     if origin is not None:
         suffix = ":" + port if port else ""
-        own = {"http://127.0.0.1" + suffix, "http://localhost" + suffix}
+        own = {"http://127.0.0.1" + suffix, "http://localhost" + suffix, "http://[::1]" + suffix}
         if origin.rstrip("/").lower() not in own:
             return jsonify(error="cross-origin request refused"), 403
     return None

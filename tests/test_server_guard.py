@@ -57,3 +57,13 @@ def test_settings_stay_unchanged_after_a_refused_request(client):
     client.post("/api/settings", json={"allow_dangerous": True},
                 headers=dict(HOST, Origin="https://evil.example"))
     assert store.get_settings().get("allow_dangerous") is False
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1:5099", "LOCALHOST:5099", "localhost.:5099", "[::1]:5099", "127.0.0.1", "localhost"])
+def test_local_host_spellings_are_served(client, host):
+    assert client.get("/api/settings", headers={"Host": host}).status_code == 200
+
+
+@pytest.mark.parametrize("host", ["127.0.0.1.evil.example:5099", "localhost.evil.example", "[::2]:5099", "0.0.0.0:5099"])
+def test_look_alike_hosts_are_refused(client, host):
+    assert client.get("/api/settings", headers={"Host": host}).status_code == 403

@@ -40,9 +40,12 @@ download files, open URLs and programs, power actions (shutdown/restart/lock).
 - Actions listed in `DANGEROUS` (for example `run_command`, `run_python`, `delete_file`, `kill_process`,
   `shutdown_pc`, `move_path`, `git_push`) are skipped unless the setting "allow dangerous actions"
   (`allow_dangerous`) is on. This is a single on/off switch, not a per-action confirmation prompt.
-- Other skills in the list are **not** gated, including `write_file`, `read_file`, `type_text`, `mouse_click`,
-  `hotkey`, `download_file`, `clipboard_set`, `open_app`, `open_url`. A model, or text it reads from a web page or
-  file (prompt injection), could misuse them. Local models make mistakes.
+- **The switch is not a security boundary.** Other skills in the list are **not** gated, including `write_file`,
+  `read_file`, `type_text`, `mouse_click`, `hotkey`, `download_file`, `clipboard_set`, `open_app`, `open_url`, and
+  some of them can run code without `run_command`: `write_file` can put a script into the Startup folder,
+  `type_text`/`hotkey` can type into a terminal, `download_file` + `open_app` can start a downloaded program.
+  A model, or text it reads from a web page or file (prompt injection), could misuse them. Local models make mistakes.
+  (`open_app` itself no longer falls back to a shell: it starts a program by name or path only.)
 - Agent work is capped at 8 tool-call steps per request, but there is no sandbox: skills run with the
   privileges of your Windows user.
 
