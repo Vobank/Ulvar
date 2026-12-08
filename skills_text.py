@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Навыки Ульвара: работа с текстом."""
-from skills import skill, _ok, _err
+from skills import skill
 import re
 import html as _html
 import unicodedata
@@ -81,15 +81,15 @@ def sort_lines(text):
 @skill("Текст", "Убрать повторяющиеся строки")
 def unique_lines(text):
     seen, out = set(), []
-    for l in text.splitlines():
-        if l not in seen:
-            seen.add(l); out.append(l)
+    for ln in text.splitlines():
+        if ln not in seen:
+            seen.add(ln); out.append(ln)
     return "\n".join(out)
 
 
 @skill("Текст", "Пронумеровать строки")
 def number_lines(text):
-    return "\n".join(f"{i}. {l}" for i, l in enumerate(text.splitlines(), 1))
+    return "\n".join(f"{i}. {ln}" for i, ln in enumerate(text.splitlines(), 1))
 
 
 @skill("Текст", "Обрезать текст до N символов")

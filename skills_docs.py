@@ -169,7 +169,8 @@ def excel_sheets(path):
 @skill("Excel", "Excel → CSV")
 def excel_to_csv(path, out=None):
     try:
-        import openpyxl, csv
+        import openpyxl
+        import csv
         ws = openpyxl.load_workbook(path, read_only=True).active
         out = out or os.path.splitext(path)[0] + ".csv"
         with open(out, "w", newline="", encoding="utf-8") as f:
@@ -184,7 +185,8 @@ def excel_to_csv(path, out=None):
 @skill("Excel", "Создать Excel из CSV")
 def csv_to_excel(path, out=None):
     try:
-        import openpyxl, csv
+        import openpyxl
+        import csv
         wb = openpyxl.Workbook(); ws = wb.active
         with open(path, encoding="utf-8", errors="replace") as f:
             for row in csv.reader(f):

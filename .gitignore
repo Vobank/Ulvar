@@ -39,3 +39,6 @@ fix_name.py
 *.xlsx
 .DS_Store
 Thumbs.db
+
+# CI smoke tests live in tests/
+!tests/test_*.py

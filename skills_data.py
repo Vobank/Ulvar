@@ -3,7 +3,6 @@
 from skills import skill, _ok, _err
 import json as _json
 import csv as _csv
-import io
 import statistics as _st
 
 

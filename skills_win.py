@@ -105,7 +105,8 @@ def print_file(path):
 
 @skill("Windows", "Очистить временные файлы (%TEMP%)")
 def clear_temp():
-    import shutil, glob
+    import shutil
+    import glob
     temp = os.environ.get("TEMP", "")
     cnt = 0
     for p in glob.glob(os.path.join(temp, "*")):

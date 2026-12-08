@@ -83,7 +83,7 @@ def wifi_list():
     try:
         r = subprocess.run("netsh wlan show networks", shell=True, capture_output=True,
                            text=True, encoding="utf-8", errors="replace")
-        nets = [l.split(":", 1)[1].strip() for l in r.stdout.splitlines() if l.strip().startswith("SSID")]
+        nets = [ln.split(":", 1)[1].strip() for ln in r.stdout.splitlines() if ln.strip().startswith("SSID")]
         return "\n".join(nets) or "(не найдено)"
     except Exception as e:
         return _err(str(e))
@@ -94,8 +94,8 @@ def wifi_current():
     try:
         r = subprocess.run("netsh wlan show interfaces", shell=True, capture_output=True,
                            text=True, encoding="utf-8", errors="replace")
-        keep = [l.strip() for l in r.stdout.splitlines()
-                if any(k in l for k in ("SSID", "Сигнал", "Signal", "Канал", "Channel"))]
+        keep = [ln.strip() for ln in r.stdout.splitlines()
+                if any(k in ln for k in ("SSID", "Сигнал", "Signal", "Канал", "Channel"))]
         return "\n".join(keep) or "(нет данных)"
     except Exception as e:
         return _err(str(e))
@@ -106,9 +106,9 @@ def wifi_password(ssid):
     try:
         r = subprocess.run(f'netsh wlan show profile name="{ssid}" key=clear',
                            shell=True, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        for l in r.stdout.splitlines():
-            if "Key Content" in l or "Содержимое ключа" in l:
-                return l.split(":", 1)[1].strip()
+        for ln in r.stdout.splitlines():
+            if "Key Content" in ln or "Содержимое ключа" in ln:
+                return ln.split(":", 1)[1].strip()
         return "(пароль не найден)"
     except Exception as e:
         return _err(str(e))
