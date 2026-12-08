@@ -17,6 +17,44 @@ UI = os.path.join(BASE, "ui")
 app = Flask(__name__)
 _stops = {}  # id диалога -> threading.Event
 
+# Сервер слушает только 127.0.0.1, но браузер на этом же ПК может достучаться до него с любого сайта:
+# форма или fetch с чужой страницы (CSRF), а через DNS rebinding — ещё и прочитать ответы (ключи, PIN).
+# Поэтому: Host должен быть локальным (rebinding приходит с чужим именем), а запросы к /api из браузера —
+# только со своей страницы (Origin / Sec-Fetch-Site). Программы без этих заголовков (curl) пропускаем:
+# локальная программа и так работает с правами пользователя.
+_LOCAL_HOSTS = {"127.0.0.1", "localhost"}
+
+
+def _split_host(host):
+    """'127.0.0.1:5099' -> ('127.0.0.1', '5099'); '[::1]:5099' -> ('::1', '5099'); без порта -> (host, '')."""
+    host = (host or "").strip().lower()
+    if host.startswith("["):
+        name, _, rest = host[1:].partition("]")
+        return name, rest.lstrip(":")
+    if host.count(":") == 1:
+        name, _, port = host.partition(":")
+        return name, port
+    return host, ""
+
+
+@app.before_request
+def _only_own_page():
+    name, port = _split_host(request.host)
+    if name not in _LOCAL_HOSTS:
+        return jsonify(error="forbidden host"), 403
+    if not request.path.startswith("/api/"):
+        return None
+    site = request.headers.get("Sec-Fetch-Site")
+    if site is not None and site not in ("same-origin", "none"):
+        return jsonify(error="cross-site request refused"), 403
+    origin = request.headers.get("Origin")
+    if origin is not None:
+        suffix = ":" + port if port else ""
+        own = {"http://127.0.0.1" + suffix, "http://localhost" + suffix}
+        if origin.rstrip("/").lower() not in own:
+            return jsonify(error="cross-origin request refused"), 403
+    return None
+
 
 @app.after_request
 def _no_cache(resp):

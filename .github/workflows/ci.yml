@@ -24,6 +24,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install light dependencies only
-        run: pip install pytest requests cryptography
+        run: pip install pytest requests cryptography flask
       - run: python -m compileall -q .
       - run: pytest -v
