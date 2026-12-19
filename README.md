@@ -23,7 +23,7 @@ Ulvar is a desktop app (its own window, not a browser tab) powered by a local mo
 - 📄 Creates Word/Excel/PDF documents and simple presentations
 - 🗂 Projects: separate spaces with shared context
 - 🎨 Themes (system/light/dark) and languages (Russian/English)
-- 🔒 Conversations and memory are encrypted (AES), PIN login
+- 🔒 Conversations and memory are encrypted (AES), PIN login — a learning project, not audited (see [Privacy](#privacy))
 
 ### Requirements
 - Windows 10/11
@@ -41,7 +41,7 @@ Ulvar is a desktop app (its own window, not a browser tab) powered by a local mo
 Everything is in-app (⚙ Settings): model, theme, language, "reply in the message's language", agent's dangerous actions, Tavily search key, your name, assistant persona.
 
 ### Privacy
-Conversations and memory are stored encrypted in the `data` folder on your PC only. The `0000` PIN is a convenient lock, not expert-grade protection against someone with disk access.
+Conversations and memory are stored encrypted in the `data` folder on your PC only. The `0000` PIN is a convenient lock, not expert-grade protection against someone with disk access. The encryption is a learning project, not audited: it uses a standard library (Fernet/AES), but nobody independent has checked how Ulvar uses it.
 
 ---
 
@@ -58,7 +58,7 @@ Conversations and memory are stored encrypted in the `data` folder on your PC on
 - 📄 Создаёт документы Word/Excel/PDF и простые презентации
 - 🗂 Проекты: отдельные пространства с общим контекстом
 - 🎨 Темы (системная/светлая/тёмная) и языки (русский/English)
-- 🔒 Переписка и память шифруются (AES), вход по ПИН
+- 🔒 Переписка и память шифруются (AES), вход по ПИН — учебный проект, аудита не было (см. [Приватность](#приватность))
 
 ### Требования
 - Windows 10/11
@@ -76,7 +76,7 @@ Conversations and memory are stored encrypted in the `data` folder on your PC on
 Всё внутри приложения (⚙ Настройки): модель, тема, язык, «отвечать на языке сообщения», опасные действия агента, ключ поиска Tavily, имя, характер ассистента.
 
 ### Приватность
-Диалоги и память лежат зашифрованными в папке `data` только на вашем ПК. ПИН `0000` — это удобный замок на вход, а не криптозащита от эксперта с доступом к диску.
+Диалоги и память лежат зашифрованными в папке `data` только на вашем ПК. ПИН `0000` — это удобный замок на вход, а не криптозащита от эксперта с доступом к диску. Шифрование — учебный проект, аудита не было: библиотека стандартная (Fernet/AES), но как Ульвар её использует, никто независимый не проверял.
 
 ---
 
