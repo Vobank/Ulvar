@@ -21,7 +21,7 @@ INCLUDE_FILES = [
     "skills_image.py", "skills_media.py", "skills_net.py", "skills_present.py",
     "skills_text.py", "skills_win.py",
     "requirements.txt", "README.md", "LICENSE", ".gitignore",
-    "install.ps1", "Установить.bat", "Ульвар.bat", "НАВЫКИ.txt",
+    "install.ps1", "Install.bat", "Ulvar.bat", "SKILLS.txt",
 ]
 # В ui берём только нужное
 UI_ALLOW = {"index.html", "style.css", "app.js", "skills_en.json"}
